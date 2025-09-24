@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniFlip — Step 1 (Products + Cart)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="logo">The BigOne</div>
+    <div class="search">
+      <input id="searchInput" placeholder="Search for products, e.g. smartphone" aria-label="Search products" />
+    </div>
+    <div class="actions">
+      <div class="cart-btn" id="cartBtn" role="button" aria-label="Open cart">
+        <span>Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Section -->
+  <main class="container">
+    <div class="filters">
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="Cusion">Cusion</option>
+        <option value="Boyster">Boyster</option>
+        <option value="Valvet">Valvet</option>
+        <option value="Ortho">Ortho</option>
+        <option value="Pillow">pillow</option>
+      </select>
+      <select id="sortBy" aria-label="Sort by">
+        <option value="default">Sort: Popular</option>
+        <option value="price-asc">Price: Low ↑</option>
+        <option value="price-desc">Price: High ↓</option>
+      </select>
+      <button id="clearFilters">Clear</button>
+    </div>
+
+    <section id="products" class="product-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Cart Sidebar -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-head">
+      <div style="font-weight:700">Your Cart</div>
+      <div style="cursor:pointer" id="closeCart">✕</div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="totals">
+      <div class="row"><div class="small">Items total</div><div id="itemsTotal">₹0</div></div>
+      <div class="row"><div class="small">Delivery</div><div id="delivery">₹0</div></div>
+      <div class="row" style="font-weight:700"><div>Total</div><div id="finalTotal">₹0</div></div>
+      <button id="openCheckout" class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+      <h2 style="margin-bottom:8px">Checkout</h2>
+      <p class="small">Fill your details to place the order (demo only).</p>
+      <form id="checkoutForm">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" required />
+        </div>
+        <div class="field">
+          <label for="address">Address</label>
+          <textarea id="address" rows="3" required></textarea>
+        </div>
+        <div class="field">
+          <label for="payment">Payment method</label>
+          <select id="payment">
+            <option>Cash on delivery</option>
+            <option>UPI (demo)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button type="button" id="cancelCheckout" class="cancel-btn">Cancel</button>
+          <button type="submit" class="checkout-btn">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="product-modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeProductModal">&times;</span>
+      <img id="modalImage" src="" alt="Product Image">
+      <h2 id="modalName"></h2>
+      <p id="modalDescription"></p>
+      <h3 id="modalPrice"></h3>
+      <button id="modalAddToCart">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Scripts (placed last for safety) -->
+  <script src="script.js"></script>
+</body>
+</html>
